@@ -321,6 +321,12 @@ Bug Fixes
   no longer corrupts the open dataset or crashes Python with a ``SIGBUS``; the file
   is now unlinked before it is written (:issue:`10418`, :pull:`12107`).
   By `Som Samantray <https://github.com/SomSamantray>`_.
+- :py:meth:`DataArray.var` and :py:meth:`DataArray.std` on ``object`` arrays now
+  give the right result when reducing the last axis of a 2-D array, return NaN when
+  ``ddof`` is not smaller than the number of valid values, and ``std`` no longer
+  raises a ``TypeError`` (:pull:`11987`).
+  By `Manh Nguyen <https://github.com/parabol123654>`_.
+
 
 Documentation
 ~~~~~~~~~~~~~
