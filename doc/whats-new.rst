@@ -321,6 +321,12 @@ Bug Fixes
   no longer corrupts the open dataset or crashes Python with a ``SIGBUS``; the file
   is now unlinked before it is written (:issue:`10418`, :pull:`12107`).
   By `Som Samantray <https://github.com/SomSamantray>`_.
+- Grouping with :py:class:`~xarray.groupers.UniqueGrouper` and ``labels`` that
+  don't all occur in the data no longer fails when iterating, in ``map``, or in
+  reductions without flox; the missing labels become empty groups, as with flox
+  (:pull:`PRNUM`).
+  By `Manh Nguyen <https://github.com/parabol123654>`_.
+
 
 Documentation
 ~~~~~~~~~~~~~
